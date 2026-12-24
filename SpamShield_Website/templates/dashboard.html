@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpamShield AI | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>🛡️ SpamShield AI</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('scanner') }}">Scanner</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+
+        <div class="welcome-section">
+            <h1>Welcome, {{ username }}! 👋</h1>
+            <p>Your intelligent email security dashboard.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Scans</h3>
+                <h1>{{ total_scans }}</h1>
+                <p>Emails analyzed</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Spam Detected</h3>
+                <h1>{{ spam_count }}</h1>
+                <p>Suspicious emails</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Safe Emails</h3>
+                <h1>{{ ham_count }}</h1>
+                <p>Legitimate emails</p>
+            </div>
+
+        </div>
+
+        <div class="dashboard-content">
+
+            <div class="welcome-card">
+                <h2>📧 Email Spam Scanner</h2>
+                <p>
+                    Analyze your emails using our Machine Learning model.
+                    Identify spam messages and protect your inbox.
+                </p>
+
+                <a href="{{ url_for('scanner') }}" class="btn-primary">
+                    Start Scanning →
+                </a>
+            </div>
+
+            <div class="welcome-card">
+                <h2>📊 Analytics</h2>
+                <p>
+                    View your email scanning statistics and understand
+                    your spam detection results.
+                </p>
+
+                <a href="{{ url_for('analytics') }}" class="btn-primary">
+                    View Analytics →
+                </a>
+            </div>
+
+            <div class="welcome-card">
+                <h2>📜 Scan History</h2>
+                <p>
+                    Check your previously scanned emails and their
+                    prediction results.
+                </p>
+
+                <a href="{{ url_for('history') }}" class="btn-primary">
+                    View History →
+                </a>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>🛡️ SpamShield AI | Intelligent Email Protection</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

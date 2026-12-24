@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpamShield AI | Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>🛡️ SpamShield AI</h2>
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('scanner') }}">Scanner</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="scanner-container">
+
+        <div class="scanner-header">
+            <h1>📧 Email Spam Scanner</h1>
+            <p>Analyze your email using Artificial Intelligence</p>
+        </div>
+
+        <div class="scanner-card">
+
+            <form method="POST" action="{{ url_for('scanner') }}">
+
+                <label for="email_text">Enter Your Email Message</label>
+
+                <textarea
+                    id="email_text"
+                    name="email_text"
+                    rows="9"
+                    placeholder="Paste your email message here..."
+                    required>{{ email_text or '' }}</textarea>
+
+                <button type="submit" class="btn-primary">
+                    🔍 Analyze Email
+                </button>
+
+            </form>
+
+            {% if prediction %}
+            <div class="result-card">
+
+                <h2>Analysis Result</h2>
+
+                <h1 class="{% if prediction == 'Spam' %}spam-result{% else %}ham-result{% endif %}">
+                    {{ prediction }}
+                </h1>
+
+                <p>Spam Probability: {{ probability }}%</p>
+
+                <div class="probability-bar">
+                    <div class="probability-fill"
+                         style="width: {{ probability }}%;">
+                    </div>
+                </div>
+
+                <p class="result-message">
+                    {% if prediction == 'Spam' %}
+                        ⚠️ This email may be suspicious. Be careful!
+                    {% else %}
+                        ✅ This email appears to be safe.
+                    {% endif %}
+                </p>
+
+            </div>
+            {% endif %}
+
+        </div>
+
+        <footer>
+            <p>🛡️ SpamShield AI | Smart Email Protection</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

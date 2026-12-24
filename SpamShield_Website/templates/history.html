@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpamShield AI | Scan History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>🛡️ SpamShield AI</h2>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('scanner') }}">Scanner</a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+            <a href="{{ url_for('history') }}">History</a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+
+        <div class="welcome-section">
+            <h1>📜 Scan History</h1>
+            <p>View your previously analyzed email messages.</p>
+        </div>
+
+        <div class="history-card">
+
+            {% if scans %}
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>S.No</th>
+                            <th>Email Message</th>
+                            <th>Prediction</th>
+                            <th>Spam Probability</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for scan in scans %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ scan.email_text }}</td>
+                            <td>
+                                <span class="status-badge">
+                                    {{ scan.prediction }}
+                                </span>
+                            </td>
+                            <td>{{ scan.probability }}%</td>
+                            <td>{{ scan.created_at }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+            {% else %}
+
+            <div class="empty-history">
+                <h2>📭 No Scan History</h2>
+                <p>You haven't scanned any emails yet.</p>
+
+                <a href="{{ url_for('scanner') }}" class="btn-primary">
+                    Start Scanning →
+                </a>
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

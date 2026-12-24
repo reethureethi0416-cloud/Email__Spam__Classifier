@@ -1,0 +1,522 @@
+/* ==============================
+   SPAMSHIELD AI - MAIN STYLES
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #080b1a, #11152b, #191333);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* ==============================
+   NAVBAR
+================================ */
+
+.navbar {
+    width: 100%;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(12, 16, 35, 0.95);
+    border-bottom: 1px solid rgba(0, 225, 255, 0.2);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.navbar h2 {
+    color: #00e5ff;
+    font-size: 25px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #dce3ff;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00e5ff;
+}
+
+.logout-btn {
+    padding: 10px 18px;
+    background: linear-gradient(90deg, #8b5cf6, #00c6ff);
+    border-radius: 8px;
+    color: white !important;
+}
+
+/* ==============================
+   LOGIN & SIGNUP
+================================ */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 225, 255, 0.25);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 35px rgba(0, 200, 255, 0.12);
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo h1 {
+    color: #00e5ff;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.logo p {
+    color: #aab5d5;
+    font-size: 14px;
+}
+
+.auth-card h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 26px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aab5d5;
+    margin-bottom: 30px;
+}
+
+/* ==============================
+   FORM ELEMENTS
+================================ */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #dce3ff;
+    font-weight: 500;
+}
+
+.form-group input,
+textarea {
+    width: 100%;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(0, 225, 255, 0.25);
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus,
+textarea:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.2);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #8792b3;
+}
+
+/* ==============================
+   BUTTONS
+================================ */
+
+.btn-primary {
+    display: inline-block;
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #8b5cf6, #00c6ff);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 198, 255, 0.3);
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 25px;
+    color: #b5bfdc;
+}
+
+.auth-link a {
+    color: #00e5ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.security-note {
+    text-align: center;
+    margin-top: 25px;
+    color: #8e9bbd;
+    font-size: 13px;
+}
+
+/* ==============================
+   ALERT MESSAGES
+================================ */
+
+.alert {
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.alert.success {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+.alert.error {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+/* ==============================
+   DASHBOARD
+================================ */
+
+.dashboard-container {
+    width: 88%;
+    max-width: 1250px;
+    margin: 45px auto;
+}
+
+.welcome-section {
+    margin-bottom: 35px;
+}
+
+.welcome-section h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.welcome-section p {
+    color: #aab5d5;
+    font-size: 16px;
+}
+
+/* ==============================
+   STATISTICS CARDS
+================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 225, 255, 0.2);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 225, 255, 0.1);
+}
+
+.stat-card h3 {
+    color: #aab5d5;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.stat-card h1 {
+    color: #00e5ff;
+    font-size: 38px;
+}
+
+/* ==============================
+   DASHBOARD CONTENT
+================================ */
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.welcome-card {
+    padding: 30px;
+    margin-bottom: 25px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.welcome-card:hover {
+    transform: translateY(-5px);
+    border-color: #00e5ff;
+}
+
+.welcome-card h2 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.welcome-card p {
+    color: #b5bfdc;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   SCANNER
+================================ */
+
+.scanner-container {
+    width: 85%;
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+.scanner-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.scanner-header h1 {
+    color: #00e5ff;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.scanner-header p {
+    color: #aab5d5;
+}
+
+.scanner-card {
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 225, 255, 0.25);
+    border-radius: 18px;
+}
+
+.scanner-card label {
+    display: block;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.scanner-card textarea {
+    resize: vertical;
+    margin-bottom: 22px;
+    min-height: 180px;
+    line-height: 1.6;
+}
+
+/* ==============================
+   SCAN RESULT
+================================ */
+
+.result-card {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    text-align: center;
+    border: 1px solid rgba(0, 225, 255, 0.2);
+}
+
+.result-card h2 {
+    margin-bottom: 15px;
+}
+
+.result-card h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.spam-result {
+    color: #ff5c75;
+}
+
+.ham-result {
+    color: #4ade80;
+}
+
+.result-message {
+    margin-top: 20px;
+    color: #c5cde5;
+}
+
+.probability-bar {
+    width: 100%;
+    height: 12px;
+    margin-top: 15px;
+    background: #252b45;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.probability-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #8b5cf6, #00e5ff);
+    border-radius: 20px;
+}
+
+/* ==============================
+   HISTORY TABLE
+================================ */
+
+.history-card {
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 225, 255, 0.2);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+th {
+    color: #00e5ff;
+    background: rgba(0, 225, 255, 0.06);
+}
+
+td {
+    color: #dce3ff;
+}
+
+.status-badge {
+    padding: 7px 12px;
+    background: rgba(139, 92, 246, 0.2);
+    color: #c4b5fd;
+    border-radius: 7px;
+}
+
+.empty-history {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+.empty-history h2 {
+    color: #00e5ff;
+    margin-bottom: 15px;
+}
+
+.empty-history p {
+    color: #aab5d5;
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   FOOTER
+================================ */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8490b1;
+    font-size: 14px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-container,
+    .scanner-container {
+        width: 92%;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .welcome-section h1 {
+        font-size: 26px;
+    }
+
+    .scanner-header h1 {
+        font-size: 27px;
+    }
+}
