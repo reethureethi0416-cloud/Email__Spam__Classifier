@@ -35,4 +35,5 @@ A Machine Learning based web application that classifies emails as Spam or Not S
    `streamlit run app.py`
 
 ## Author
-Reethu
+## Author
+Sri Reethika S
